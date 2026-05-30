@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Atithi Sathi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c2f 0%, #1a1749 25%, #2d1b5e 50%, #1a1749 75%, #0f0c2f 100%);
+            background-attachment: fixed;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Gradient Background */
+        .animated-gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #0f0c2f 0%, #1a1749 25%, #2d1b5e 50%, #1a1749 75%, #0f0c2f 100%);
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        /* Animated Blob Mesh */
+        .blob {
+            position: absolute;
+            opacity: 0.15;
+            mix-blend-mode: screen;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.5) 0%, transparent 70%);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: float 8s ease-in-out infinite;
+            top: -10%;
+            left: 5%;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(200, 132, 252, 0.4) 0%, transparent 70%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: float 10s ease-in-out infinite reverse;
+            top: 50%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(232, 121, 249, 0.3) 0%, transparent 70%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: float 12s ease-in-out infinite;
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-20px, 20px) rotate(180deg);
+            }
+            75% {
+                transform: translate(40px, 10px) rotate(270deg);
+            }
+        }
+
+        /* Glassmorphism Styles */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+
+        .glass-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.15);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Premium Button */
+        .btn-premium {
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            color: #0f0c2f;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.25);
+        }
+
+        .btn-premium:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(167, 139, 250, 0.35);
+            letter-spacing: 1px;
+        }
+
+        .btn-premium:active:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn-premium:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Social Button */
+        .btn-social {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #e0e0e0;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-social::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(167, 139, 250, 0.1);
+            transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-social:hover::before {
+            left: 100%;
+        }
+
+        .btn-social:hover {
+            border-color: rgba(167, 139, 250, 0.4);
+            background: rgba(167, 139, 250, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(167, 139, 250, 0.15);
+        }
+
+        /* Input Styling */
+        .auth-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e0e0e0;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 14px 16px;
+            border-radius: 12px;
+        }
+
+        .auth-input::placeholder {
+            color: rgba(224, 224, 224, 0.4);
+        }
+
+        .auth-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(167, 139, 250, 0.4);
+            box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.1), 0 10px 30px rgba(167, 139, 250, 0.15);
+        }
+
+        .auth-input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.08) inset !important;
+            -webkit-text-fill-color: #e0e0e0 !important;
+        }
+
+        .auth-input:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.12) inset !important;
+        }
+
+        /* Float Label Animation */
+        .float-label {
+            position: relative;
+        }
+
+        .float-label label {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            color: rgba(224, 224, 224, 0.5);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .float-label input:focus ~ label,
+        .float-label input:not(:placeholder-shown) ~ label {
+            top: -8px;
+            left: 16px;
+            background: linear-gradient(135deg, #0f0c2f 0%, #1a1749 50%, #2d1b5e 100%);
+            padding: 0 4px;
+            color: #a78bfa;
+            font-size: 12px;
+        }
+
+        /* Lock Icon */
+        .lock-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a78bfa;
+            margin: 0 auto 20px;
+            animation: pulse-subtle 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(167, 139, 250, 0.1);
+            }
+        }
+
+        /* Card Entrance Animation */
+        .auth-card {
+            opacity: 0;
+            animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Stagger Animation for Form Elements */
+        .form-element {
+            opacity: 0;
+            animation: elementEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes elementEnter {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-element:nth-child(1) { animation-delay: 0.1s; }
+        .form-element:nth-child(2) { animation-delay: 0.2s; }
+        .form-element:nth-child(3) { animation-delay: 0.3s; }
+        .form-element:nth-child(4) { animation-delay: 0.4s; }
+        .form-element:nth-child(5) { animation-delay: 0.5s; }
+        .form-element:nth-child(6) { animation-delay: 0.6s; }
+        .form-element:nth-child(7) { animation-delay: 0.7s; }
+
+        /* Form Toggle Animation */
+        .form-content {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-content.hidden {
+            opacity: 0;
+            transform: translateX(20px);
+            pointer-events: none;
+        }
+
+        /* Separator Line */
+        .separator {
+            position: relative;
+            text-align: center;
+            margin: 24px 0;
+            color: rgba(224, 224, 224, 0.4);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(167, 139, 250, 0.2), rgba(255, 255, 255, 0));
+            z-index: -1;
+        }
+
+        .separator span {
+            position: relative;
+            background: linear-gradient(135deg, #0f0c2f 0%, #1a1749 50%, #2d1b5e 100%);
+            padding: 0 12px;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(224, 224, 224, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 10;
+            margin-bottom: 32px;
+        }
+
+        .back-button:hover {
+            color: #a78bfa;
+            transform: translateX(-4px);
+        }
+
+        /* Link Styling */
+        .text-link {
+            color: #a78bfa;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .text-link:hover {
+            color: #c084fc;
+        }
+
+        .text-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(to right, #a78bfa, #c084fc);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .text-link:hover::after {
+            width: 100%;
+        }
+
+        /* Split Screen Responsiveness */
+        @media (max-width: 768px) {
+            .split-screen {
+                flex-direction: column;
+            }
+
+            .auth-card {
+                max-width: 100%;
+                margin: auto;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: #4ade80;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Error Message */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Loading Spinner */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(167, 139, 250, 0.3);
+            border-top-color: #a78bfa;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Text Secondary */
+        .text-secondary {
+            color: rgba(224, 224, 224, 0.6);
+            font-size: 13px;
+        }
+
+        .text-tertiary {
+            color: rgba(224, 224, 224, 0.4);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="animated-gradient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
+        <!-- Back to Home Button -->
+        <a href="index.html" class="back-button absolute top-8 left-8">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Home</span>
+        </a>
+
+        <!-- Split Screen Container -->
+        <div class="split-screen flex w-full max-w-6xl gap-8 lg:gap-12">
+            <!-- Left Side - Brand Visuals (Desktop Only) -->
+            <div class="hidden lg:flex flex-1 flex-col items-center justify-center text-center glass-hover glass p-12 rounded-3xl">
+                <div class="mb-8">
+                    <i class="fas fa-globe text-6xl gradient-text"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4 gradient-text">Explore the World</h2>
+                <p class="text-secondary mb-6 leading-relaxed">
+                    Discover hidden gems, plan unforgettable journeys, and connect with fellow travelers. Your AI companion for every adventure.
+                </p>
+                <div class="space-y-6 w-full mt-8">
+                    <div class="flex items-start gap-4">
+                        <div class="text-xl gradient-text mt-1">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold mb-1">AI-Powered Recommendations</h4>
+                            <p class="text-tertiary">Smart suggestions tailored to your preferences</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-xl gradient-text mt-1">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold mb-1">Secure & Safe</h4>
+                            <p class="text-tertiary">Enterprise-grade encryption for your data</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-xl gradient-text mt-1">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold mb-1">Community Driven</h4>
+                            <p class="text-tertiary">Share experiences with millions of travelers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Auth Form -->
+            <div class="flex-1 flex flex-col justify-center max-w-md w-full mx-auto lg:mx-0">
+                <!-- Auth Card -->
+                <div class="auth-card glass p-8 lg:p-10">
+                    <!-- Security Lock Icon -->
+                    <div class="lock-icon form-element">
+                        <i class="fas fa-lock text-xl"></i>
+                    </div>
+
+                    <!-- Heading -->
+                    <h1 class="text-3xl font-bold text-center mb-2 form-element">
+                        <span class="auth-form-title">Sign In</span>
+                    </h1>
+                    <p class="text-secondary text-center mb-8 form-element">
+                        <span class="auth-form-subtitle">Secure, encrypted authentication</span>
+                    </p>
+
+                    <!-- Auth Form -->
+                    <form id="authForm" class="form-content" data-mode="login">
+                        <!-- Social Login Buttons -->
+                        <div class="space-y-3 mb-6 form-element">
+                            <!-- Google Button -->
+                            <button type="button" onclick="handleSocialLogin('google')" class="btn-social btn-social-google w-full py-3 px-4 rounded-12 flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                <span>Continue with Google</span>
+                            </button>
+
+                            <!-- Apple Button -->
+                            <button type="button" onclick="handleSocialLogin('apple')" class="btn-social btn-social-apple w-full py-3 px-4 rounded-12 flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                    <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.12-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.48-2.54 3.09l-.42-.02zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                                </svg>
+                                <span>Continue with Apple</span>
+                            </button>
+
+                            <!-- Meta Button -->
+                            <button type="button" onclick="handleSocialLogin('meta')" class="btn-social btn-social-meta w-full py-3 px-4 rounded-12 flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                                </svg>
+                                <span>Continue with Meta</span>
+                            </button>
+                        </div>
+
+                        <!-- Separator -->
+                        <div class="separator form-element">
+                            <span>or continue with email</span>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="float-label mb-5 form-element">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                class="auth-input w-full" 
+                                placeholder=" "
+                                required
+                            />
+                            <label for="email">Email address</label>
+                        </div>
+
+                        <!-- Password Field (Login Mode) -->
+                        <div class="float-label mb-2 form-element login-field">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="auth-input w-full" 
+                                placeholder=" "
+                                required
+                            />
+                            <label for="password">Password</label>
+                        </div>
+
+                        <!-- Forgot Password Link -->
+                        <div class="text-right mb-6 form-element login-field">
+                            <a href="#" class="text-link text-sm">Forgot password?</a>
+                        </div>
+
+                        <!-- Confirm Password Field (Signup Mode - Hidden) -->
+                        <div class="float-label mb-5 form-element signup-field hidden">
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="auth-input w-full" 
+                                placeholder=" "
+                            />
+                            <label for="confirmPassword">Confirm password</label>
+                        </div>
+
+                        <!-- Full Name Field (Signup Mode - Hidden) -->
+                        <div class="float-label mb-5 form-element signup-field hidden">
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                class="auth-input w-full" 
+                                placeholder=" "
+                            />
+                            <label for="fullName">Full name</label>
+                        </div>
+
+                        <!-- Terms Checkbox (Signup Mode - Hidden) -->
+                        <div class="form-element signup-field hidden mb-6">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input 
+                                    type="checkbox" 
+                                    id="terms" 
+                                    class="mt-1 rounded"
+                                />
+                                <span class="text-tertiary">
+                                    I agree to the <a href="#" class="text-link">Terms of Service</a> and <a href="#" class="text-link">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Sign In / Sign Up Button -->
+                        <button 
+                            type="submit" 
+                            class="btn-premium w-full py-3 px-4 rounded-12 font-semibold transition form-element"
+                        >
+                            <span class="auth-button-text">Sign In</span>
+                        </button>
+
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="successMessage" class="success-message hidden mt-4 flex items-center gap-2">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="successText">Authentication successful!</span>
+                        </div>
+
+                        <!-- Error Message (Hidden by default) -->
+                        <div id="errorMessage" class="error-message hidden mt-4 flex items-center gap-2">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="errorText">Something went wrong. Please try again.</span>
+                        </div>
+                    </form>
+
+                    <!-- Toggle Auth Mode -->
+                    <div class="text-center mt-8 text-secondary form-element">
+                        <span class="auth-toggle-text">Don't have an account? </span>
+                        <button 
+                            type="button" 
+                            onclick="toggleAuthMode()" 
+                            class="text-link cursor-pointer auth-toggle-action"
+                        >
+                            <span>Sign Up</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trust Signals Footer -->
+                <div class="mt-8 text-center text-tertiary flex items-center justify-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-xs gradient-text"></i>
+                        <span class="text-xs">256-bit SSL Encrypted</span>
+                    </div>
+                    <span>•</span>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-lock text-xs gradient-text"></i>
+                        <span class="text-xs">GDPR Compliant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auth State Management
+        let authMode = 'login'; // 'login' or 'signup'
+
+        // Toggle between login and signup modes
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            const form = document.getElementById('authForm');
+            
+            // Update titles and button text
+            document.querySelector('.auth-form-title').textContent = 
+                authMode === 'login' ? 'Sign In' : 'Create Account';
+            document.querySelector('.auth-form-subtitle').textContent = 
+                authMode === 'login' ? 'Secure, encrypted authentication' : 'Join Atithi Sathi today';
+            document.querySelector('.auth-button-text').textContent = 
+                authMode === 'login' ? 'Sign In' : 'Create Account';
+            document.querySelector('.auth-toggle-text').textContent = 
+                authMode === 'login' ? "Don't have an account? " : 'Already have an account? ';
+            document.querySelector('.auth-toggle-action span').textContent = 
+                authMode === 'login' ? 'Sign Up' : 'Sign In';
+
+            // Toggle field visibility
+            document.querySelectorAll('.login-field').forEach(el => {
+                el.classList.toggle('hidden', authMode === 'signup');
+            });
+            document.querySelectorAll('.signup-field').forEach(el => {
+                el.classList.toggle('hidden', authMode === 'login');
+            });
+
+            // Clear form
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('terms').checked = false;
+
+            // Reset messages
+            hideMessage('success');
+            hideMessage('error');
+
+            // Update form data attribute
+            form.dataset.mode = authMode;
+
+            // Add smooth animation
+            form.classList.add('hidden');
+            setTimeout(() => {
+                form.classList.remove('hidden');
+            }, 50);
+        }
+
+        // Handle form submission
+        document.getElementById('authForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Validation
+            if (!email) {
+                showError('Please enter your email address');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            if (!password) {
+                showError('Please enter your password');
+                return;
+            }
+
+            if (authMode === 'signup') {
+                const fullName = document.getElementById('fullName').value.trim();
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const termsChecked = document.getElementById('terms').checked;
+
+                if (!fullName) {
+                    showError('Please enter your full name');
+                    return;
+                }
+
+                if (password.length < 8) {
+                    showError('Password must be at least 8 characters');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showError('Passwords do not match');
+                    return;
+                }
+
+                if (!termsChecked) {
+                    showError('Please accept the Terms of Service');
+                    return;
+                }
+            }
+
+            // Simulate authentication
+            simulateAuth(email, password);
+        });
+
+        // Simulate authentication process
+        function simulateAuth(email, password) {
+            const button = document.querySelector('.btn-premium');
+            const originalText = button.querySelector('span').textContent;
+            
+            button.disabled = true;
+            button.innerHTML = '<span class="loading-spinner"></span>';
+
+            setTimeout(() => {
+                // Simulate success
+                button.disabled = false;
+                button.querySelector('span').textContent = originalText;
+                
+                const successText = authMode === 'login' 
+                    ? `Welcome back! Redirecting...` 
+                    : `Account created successfully! Redirecting...`;
+                
+                showSuccess(successText);
+
+                setTimeout(() => {
+                    // In a real app, redirect to dashboard
+                    console.log(`${authMode === 'login' ? 'Login' : 'Signup'} successful for:`, email);
+                    // window.location.href = '/dashboard';
+                }, 2000);
+            }, 1500);
+        }
+
+        // Handle social login
+        function handleSocialLogin(provider) {
+            console.log(`Social login with ${provider}`);
+            showSuccess(`Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}...`);
+            
+            setTimeout(() => {
+                // In a real app, integrate with OAuth providers
+                console.log(`Initiating ${provider} OAuth flow`);
+            }, 1500);
+        }
+
+        // Validation helper
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            hideMessage('error');
+            const successMsg = document.getElementById('successMessage');
+            document.getElementById('successText').textContent = message;
+            successMsg.classList.remove('hidden');
+        }
+
+        // Show error message
+        function showError(message) {
+            hideMessage('success');
+            const errorMsg = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = message;
+            errorMsg.classList.remove('hidden');
+        }
+
+        // Hide message
+        function hideMessage(type) {
+            const element = document.getElementById(`${type}Message`);
+            element.classList.add('hidden');
+        }
+
+        // Clear message when user starts typing
+        ['email', 'password', 'confirmPassword', 'fullName'].forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', () => {
+                    hideMessage('error');
+                    hideMessage('success');
+                });
+            }
+        });
+
+        // Prevent form submission on Enter for better UX (optional)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                document.getElementById('authForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            // Trigger entrance animations
+            document.querySelectorAll('.form-element').forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
