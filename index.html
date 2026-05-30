@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atithi Sathi - Your Intelligent Travel Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c2f 0%, #1a1749 25%, #2d1b5e 50%, #1a1749 75%, #0f0c2f 100%);
+            background-attachment: fixed;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Base */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .glass-sm {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Premium Button */
+        .btn-premium {
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            color: #0f0c2f;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.25);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(167, 139, 250, 0.35);
+        }
+
+        .btn-premium:active {
+            transform: translateY(-2px);
+        }
+
+        /* Card Hover Lift */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 40px 80px rgba(167, 139, 250, 0.2);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pulse Glow */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(167, 139, 250, 0.6);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Shimmer Effect */
+        @keyframes shimmer {
+            0% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        .shimmer {
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        /* Radar Scan Effect */
+        @keyframes radar-scan {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .radar-spin {
+            animation: radar-scan 8s linear infinite;
+        }
+
+        /* Typing Indicator */
+        @keyframes typing {
+            0%, 60%, 100% {
+                opacity: 0.5;
+            }
+            30% {
+                opacity: 1;
+            }
+        }
+
+        .typing-dot {
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Mobile Menu Animation */
+        .mobile-menu {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Icon Animation */
+        .icon-animate {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .icon-animate:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Chat Message Animation */
+        .message-enter {
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(167, 139, 250, 0.4);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(167, 139, 250, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div x-data="{ mobileMenuOpen: false }" class="relative">
+        <!-- Navigation Bar -->
+        <nav class="fixed w-full top-0 z-50 glass" style="background: rgba(15, 12, 47, 0.7);">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 py-4 flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-compass text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Atithi Sathi</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-sm font-medium text-gray-300 hover:text-white transition">Features</a>
+                    <a href="#preview" class="text-sm font-medium text-gray-300 hover:text-white transition">Experience</a>
+                    <a href="#cta" class="text-sm font-medium text-gray-300 hover:text-white transition">Get Started</a>
+                </div>
+
+                <!-- CTA + Mobile Menu -->
+                <div class="flex items-center gap-4">
+                    <button class="hidden md:block px-6 py-2 btn-premium rounded-lg text-sm font-bold">
+                        Launch App
+                    </button>
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-2xl text-purple-400 hover:text-purple-300 transition">
+                        <i :class="mobileMenuOpen ? 'fas fa-times' : 'fas fa-bars'"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" class="md:hidden border-t border-white/10 mobile-menu">
+                <div class="px-6 py-4 space-y-3">
+                    <a href="#features" @click="mobileMenuOpen = false" class="block text-sm font-medium text-gray-300 hover:text-white transition">Features</a>
+                    <a href="#preview" @click="mobileMenuOpen = false" class="block text-sm font-medium text-gray-300 hover:text-white transition">Experience</a>
+                    <a href="#cta" @click="mobileMenuOpen = false" class="block text-sm font-medium text-gray-300 hover:text-white transition">Get Started</a>
+                    <button class="w-full px-6 py-2 btn-premium rounded-lg text-sm font-bold mt-3">
+                        Launch App
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen pt-32 pb-20 px-6 sm:px-8 overflow-hidden">
+            <!-- Background Gradient Orbs -->
+            <div class="absolute top-20 right-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-40 left-10 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight">
+                        Your <span class="gradient-text">Intelligent</span> Companion for Every Journey
+                    </h1>
+
+                    <p class="text-lg text-gray-400 leading-relaxed max-w-2xl">
+                        Atithi Sathi combines advanced AI with real-time travel intelligence to transform how you explore the world. From personalized itineraries to instant local insights, discover destinations like never before.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                        <button class="px-8 py-4 btn-premium rounded-xl font-bold text-lg shadow-2xl">
+                            Download Now
+                        </button>
+                        <button class="px-8 py-4 glass rounded-xl font-bold text-lg hover:bg-white/10 transition border border-white/20">
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8">
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">2.4M+</p>
+                            <p class="text-sm text-gray-400">Active Travelers</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">185</p>
+                            <p class="text-sm text-gray-400">Countries Covered</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">4.8★</p>
+                            <p class="text-sm text-gray-400">App Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Floating Widget -->
+                <div class="relative h-96 lg:h-full min-h-96">
+                    <div class="absolute inset-0 rounded-2xl overflow-hidden">
+                        <!-- Animated Gradient Background -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-indigo-900/20 to-pink-900/30 animate-float"></div>
+
+                        <!-- Glass Card Mock -->
+                        <div class="absolute inset-4 glass rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+                            <div class="h-full p-6 flex flex-col">
+                                <!-- Header -->
+                                <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-500"></div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">Sathi AI</p>
+                                        <p class="text-xs text-green-400 flex items-center gap-1">
+                                            <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                                            Ready to help
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Messages -->
+                                <div class="flex-1 py-4 space-y-3 overflow-y-auto">
+                                    <!-- Bot Message -->
+                                    <div class="flex gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                                        <div class="glass-sm rounded-lg px-3 py-2 max-w-xs">
+                                            <p class="text-xs text-gray-200">Plan a 3-day trip to Kyoto with your interests?</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- User Message -->
+                                    <div class="flex justify-end gap-2">
+                                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg px-3 py-2 max-w-xs">
+                                            <p class="text-xs text-white font-medium">Culture, temples & local cuisine</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Typing Indicator -->
+                                    <div class="flex gap-2 py-2">
+                                        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                                        <div class="glass-sm rounded-lg px-3 py-2 flex gap-1">
+                                            <span class="typing-dot w-2 h-2 bg-purple-400 rounded-full"></span>
+                                            <span class="typing-dot w-2 h-2 bg-purple-400 rounded-full"></span>
+                                            <span class="typing-dot w-2 h-2 bg-purple-400 rounded-full"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Input -->
+                                <div class="pt-3 border-t border-white/10 flex gap-2">
+                                    <input type="text" placeholder="Ask me anything..." class="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-500 focus:outline-none focus:border-purple-400/50">
+                                    <button class="px-3 py-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg hover:shadow-lg transition">
+                                        <i class="fas fa-paper-plane text-white text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Accent -->
+                        <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-pink-500/20 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid Section -->
+        <section id="features" class="relative py-24 px-6 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <p class="text-purple-400 font-bold text-sm uppercase tracking-widest mb-4">Powerful Features</p>
+                    <h2 class="text-5xl sm:text-6xl font-black mb-6 leading-tight">
+                        Everything You Need to <span class="gradient-text">Explore Smarter</span>
+                    </h2>
+                    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                        Atithi Sathi combines cutting-edge AI with real-time travel data to deliver personalized, intelligent travel experiences.
+                    </p>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Feature 1 - Large Card -->
+                    <div class="md:col-span-2 lg:col-span-2 glass card-hover rounded-2xl p-8 border border-white/10">
+                        <div class="mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center icon-animate">
+                                <i class="fas fa-wand-magic-sparkles text-white text-xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">AI-Powered Itinerary Planning</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Get personalized day-by-day itineraries tailored to your interests, travel pace, and budget. Sathi learns from your preferences to suggest experiences you'll genuinely love.
+                        </p>
+                        <div class="mt-6 flex gap-2">
+                            <span class="text-xs px-3 py-1 glass rounded-full text-purple-300">Smart Suggestions</span>
+                            <span class="text-xs px-3 py-1 glass rounded-full text-purple-300">Real-time Updates</span>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 - Medium Card -->
+                    <div class="glass card-hover rounded-2xl p-6 border border-white/10 flex flex-col">
+                        <div class="mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center icon-animate">
+                                <i class="fas fa-globe text-white text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Real-Time Local Guidance</h3>
+                        <p class="text-sm text-gray-300 flex-1">Discover hidden gems, trending spots, and authentic local experiences as they happen.</p>
+                        <div class="mt-4 text-xs text-purple-400 font-semibold">Explore More →</div>
+                    </div>
+
+                    <!-- Feature 3 - Medium Card -->
+                    <div class="glass card-hover rounded-2xl p-6 border border-white/10 flex flex-col">
+                        <div class="mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center icon-animate">
+                                <i class="fas fa-language text-white text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Instant Translation</h3>
+                        <p class="text-sm text-gray-300 flex-1">Communicate confidently in 150+ languages with context-aware, culturally-sensitive translations.</p>
+                        <div class="mt-4 text-xs text-purple-400 font-semibold">Learn More →</div>
+                    </div>
+
+                    <!-- Feature 4 - Small Card -->
+                    <div class="glass card-hover rounded-2xl p-6 border border-white/10">
+                        <div class="mb-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center icon-animate">
+                                <i class="fas fa-map-pin text-white"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-base font-bold mb-2 text-white">Smart Spot Finder</h3>
+                        <p class="text-xs text-gray-300">Find cafés, restaurants, museums with AI-ranked recommendations.</p>
+                    </div>
+
+                    <!-- Feature 5 - Small Card -->
+                    <div class="glass card-hover rounded-2xl p-6 border border-white/10">
+                        <div class="mb-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center icon-animate">
+                                <i class="fas fa-credit-card text-white"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-base font-bold mb-2 text-white">Budget Tracker</h3>
+                        <p class="text-xs text-gray-300">Monitor spending in real-time with multi-currency support and smart alerts.</p>
+                    </div>
+
+                    <!-- Feature 6 - Medium Card (Radar Effect) -->
+                    <div class="lg:col-span-2 glass card-hover rounded-2xl p-8 border border-white/10">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2 text-white">Event Discovery Radar</h3>
+                                <p class="text-gray-300 text-sm">Never miss local festivals, markets, or spontaneous events near you.</p>
+                            </div>
+                            <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0 radar-spin">
+                                <i class="fas fa-microwave text-white text-xl opacity-50"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs text-cyan-400 font-semibold">Live Scanning Your Area</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Preview Section -->
+        <section id="preview" class="relative py-24 px-6 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="text-purple-400 font-bold text-sm uppercase tracking-widest mb-4">Meet Sathi</p>
+                    <h2 class="text-5xl sm:text-6xl font-black mb-6 leading-tight">
+                        Your <span class="gradient-text">Personal Travel AI</span>
+                    </h2>
+                </div>
+
+                <!-- Chat Preview -->
+                <div class="glass rounded-3xl p-8 border border-white/20 overflow-hidden">
+                    <!-- Chat Header -->
+                    <div class="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center pulse-glow">
+                                <i class="fas fa-robot text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Sathi AI Companion</p>
+                                <p class="text-xs text-green-400 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                                    Online & Ready
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="space-y-4 mb-6 h-96 overflow-y-auto">
+                        <!-- Message 1 -->
+                        <div class="flex gap-3 message-enter" style="animation-delay: 0s;">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                            <div class="glass-sm rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm text-gray-100">Hello! I'm Sathi, your intelligent travel companion. I'm here to help you discover amazing experiences tailored just for you.</p>
+                            </div>
+                        </div>
+
+                        <!-- Message 2 -->
+                        <div class="flex gap-3 message-enter" style="animation-delay: 0.2s;">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                            <div class="glass-sm rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm text-gray-100">Whether you're planning a cultural deep-dive, an adventure getaway, or a relaxing beach escape, I'll create a personalized itinerary that matches your style perfectly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Message 3 - User -->
+                        <div class="flex justify-end gap-3 message-enter" style="animation-delay: 0.4s;">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm text-white font-medium">I'm heading to Tokyo in 2 weeks with a $3000 budget. I love street food, anime culture, and hidden neighborhoods.</p>
+                            </div>
+                        </div>
+
+                        <!-- Message 4 -->
+                        <div class="flex gap-3 message-enter" style="animation-delay: 0.6s;">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                            <div class="glass-sm rounded-2xl px-4 py-3">
+                                <p class="text-sm text-gray-100 mb-3">Perfect! I'm building your Tokyo itinerary now. Here's what I'm creating for you:</p>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center gap-2 text-purple-300">
+                                        <i class="fas fa-check-circle text-green-400"></i>
+                                        <span>Day 1: Akihabara anime culture deep-dive</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-purple-300">
+                                        <i class="fas fa-check-circle text-green-400"></i>
+                                        <span>Day 2: Tsukiji market & street food crawl</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-purple-300">
+                                        <i class="fas fa-check-circle text-green-400"></i>
+                                        <span>Days 3-14: Hidden neighborhoods & local favorites</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message 5 - User -->
+                        <div class="flex justify-end gap-3 message-enter" style="animation-delay: 0.8s;">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm text-white font-medium">This is incredible! Can you also find real-time events happening while I'm there?</p>
+                            </div>
+                        </div>
+
+                        <!-- Message 6 -->
+                        <div class="flex gap-3 message-enter" style="animation-delay: 1s;">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 flex-shrink-0"></div>
+                            <div class="glass-sm rounded-2xl px-4 py-3 max-w-md">
+                                <p class="text-sm text-gray-100 mb-2">Absolutely! My Event Discovery Radar is already scanning for:</p>
+                                <p class="text-xs text-cyan-300 font-semibold">✓ Live music shows • ✓ Pop-up galleries • ✓ Food festivals • ✓ Community markets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="border-t border-white/10 pt-4 flex gap-3">
+                        <input type="text" placeholder="Ask Sathi anything about your trip..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-purple-400/50">
+                        <button class="px-6 py-3 btn-premium rounded-xl font-bold shadow-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text mb-2">50M+</p>
+                        <p class="text-sm text-gray-400">Travel Points Analyzed</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text mb-2">1.2M+</p>
+                        <p class="text-sm text-gray-400">Personalized Trips</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text mb-2">150+</p>
+                        <p class="text-sm text-gray-400">Languages Supported</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold gradient-text mb-2">24/7</p>
+                        <p class="text-sm text-gray-400">AI Support Available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="py-20 px-6 sm:px-8 border-t border-white/10">
+            <div class="max-w-6xl mx-auto">
+                <p class="text-center text-purple-400 font-bold text-sm uppercase tracking-widest mb-12">Loved by Travelers Worldwide</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Testimonial 1 -->
+                    <div class="glass rounded-2xl p-8 border border-white/10">
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-100 mb-4 leading-relaxed">"Sathi completely changed how I travel. Instead of spending hours planning, I got a perfectly curated itinerary in minutes. It even helped me discover a ramen shop that became my favorite spot in Tokyo!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-500"></div>
+                            <div>
+                                <p class="font-bold text-white text-sm">Maya Patel</p>
+                                <p class="text-xs text-gray-400">Solo Traveler, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="glass rounded-2xl p-8 border border-white/10">
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-100 mb-4 leading-relaxed">"The language translation feature is a game-changer. I felt so confident ordering food and chatting with locals without worrying about miscommunications. Best travel app ever."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-cyan-500"></div>
+                            <div>
+                                <p class="font-bold text-white text-sm">James Chen</p>
+                                <p class="text-xs text-gray-400">Adventure Seeker, Canada</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="glass rounded-2xl p-8 border border-white/10">
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-100 mb-4 leading-relaxed">"I took Sathi on my family trip to Barcelona and everyone loved it. The kids got excited about the personalized activities, and we stayed within budget perfectly. Highly recommended!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-500"></div>
+                            <div>
+                                <p class="font-bold text-white text-sm">Sofia Rodriguez</p>
+                                <p class="text-xs text-gray-400">Family Travel, Spain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="relative py-32 px-6 sm:px-8 overflow-hidden">
+            <!-- Gradient Orbs -->
+            <div class="absolute top-10 left-10 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-72 h-72 bg-pink-600/20 rounded-full blur-3xl"></div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <p class="text-purple-400 font-bold text-sm uppercase tracking-widest mb-6">Ready to Explore?</p>
+                <h2 class="text-5xl sm:text-6xl lg:text-7xl font-black mb-8 leading-tight">
+                    Start Your <span class="gradient-text">Intelligent Journey</span> Today
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-12">
+                    Join millions of travelers discovering the world smarter with Atithi Sathi. Download now and get your first personalized itinerary free.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <button class="px-10 py-4 btn-premium rounded-xl font-bold text-lg shadow-2xl">
+                        <i class="fas fa-download mr-2"></i>
+                        Download for iOS
+                    </button>
+                    <button class="px-10 py-4 btn-premium rounded-xl font-bold text-lg shadow-2xl">
+                        <i class="fab fa-android mr-2"></i>
+                        Download for Android
+                    </button>
+                </div>
+
+                <p class="text-sm text-gray-400">
+                    <i class="fas fa-shield-alt text-green-400 mr-2"></i>
+                    Privacy-first design. Your travel data is always yours.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/10 py-16 px-6 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                    <!-- Brand -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
+                                <i class="fas fa-compass text-white text-sm"></i>
+                            </div>
+                            <span class="font-bold gradient-text">Atithi Sathi</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Your intelligent travel companion for unforgettable journeys.</p>
+                    </div>
+
+                    <!-- Product -->
+                    <div>
+                        <h4 class="font-bold text-white mb-4">Product</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Features</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Pricing</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Security</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Roadmap</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div>
+                        <h4 class="font-bold text-white mb-4">Company</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">About</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Blog</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Careers</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Press</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Legal -->
+                    <div>
+                        <h4 class="font-bold text-white mb-4">Legal</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Privacy</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Terms</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Cookies</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-purple-400 transition">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social & Copyright -->
+                <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-gray-400 mb-4 md:mb-0">
+                        © 2026 Atithi Sathi. All rights reserved. Crafted with <span class="text-pink-500">♥</span> for travelers.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center text-purple-400 hover:text-purple-300 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center text-purple-400 hover:text-purple-300 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center text-purple-400 hover:text-purple-300 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center text-purple-400 hover:text-purple-300 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.animate-float');
+            parallaxElements.forEach(el => {
+                el.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
